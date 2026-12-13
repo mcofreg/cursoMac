@@ -1,0 +1,968 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Día Vivido</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Día Vivido">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#bfe0ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* El día como recorrido del sol: cada pantalla abre con un cielo (mañana, tarde, noche)
+   y debajo todo es tranquilo, con tarjetas blancas, línea fina y un solo acento. */
+:root {
+  --fondo: #e6e9f4;
+  --suelo: #f4f6fb;
+  --papel: #ffffff;
+  --tinta: #141b34;
+  --tenue: #5c6585;
+  --raya: #e2e6f1;
+  --hueco: #e9ecf6;
+  --acento: #3550e8;
+  --sobre-acento: #ffffff;
+  --acento-suave: #e9edff;
+  --nutre: #12a26c;
+  --sostiene: #e89a0c;
+  --drena: #e0507a;
+  --sol: #ffae1a;
+  --luna: #ffe7a3;
+  --marco: #10142a;
+  --sombra: 0 1px 2px rgb(20 27 52 / 0.05), 0 12px 26px -16px rgb(20 27 52 / 0.22);
+  --sombra-chica: 0 1px 3px rgb(20 27 52 / 0.14);
+  --sombra-marco: 0 40px 70px -30px rgb(20 27 52 / 0.45);
+  /* cielos */
+  --hoy-a: #bfe0ff;
+  --hoy-b: #e1efff;
+  --hoy-c: #ffe9c4;
+  --tarde-a: #ffd9a8;
+  --tarde-b: #ffc8b4;
+  --tarde-c: #ecc9f3;
+  --cielo-tinta: #141b34;
+  --cielo-tenue: #3f4a70;
+  --noche-a: #131842;
+  --noche-b: #252964;
+  --noche-c: #463b80;
+  --noche-tinta: #f2f3ff;
+  --noche-tenue: #bbbfe8;
+  --titulo: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fondo: #070a17;
+    --suelo: #0e1224;
+    --papel: #171c33;
+    --tinta: #eceffa;
+    --tenue: #9aa3c4;
+    --raya: #262d4a;
+    --hueco: #232a47;
+    --acento: #8a9bff;
+    --sobre-acento: #0b1030;
+    --acento-suave: #222a57;
+    --marco: #000000;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 26px -16px rgb(0 0 0 / 0.7);
+    --sombra-chica: 0 1px 3px rgb(0 0 0 / 0.5);
+    --sombra-marco: 0 40px 70px -30px rgb(0 0 0 / 0.9);
+    --hoy-a: #16305a;
+    --hoy-b: #244678;
+    --hoy-c: #5b5270;
+    --tarde-a: #5c3d2f;
+    --tarde-b: #5e3752;
+    --tarde-c: #3c3068;
+    --cielo-tinta: #f2f5ff;
+    --cielo-tenue: #c5cdec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --fondo: #070a17;
+  --suelo: #0e1224;
+  --papel: #171c33;
+  --tinta: #eceffa;
+  --tenue: #9aa3c4;
+  --raya: #262d4a;
+  --hueco: #232a47;
+  --acento: #8a9bff;
+  --sobre-acento: #0b1030;
+  --acento-suave: #222a57;
+  --marco: #000000;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 26px -16px rgb(0 0 0 / 0.7);
+  --sombra-chica: 0 1px 3px rgb(0 0 0 / 0.5);
+  --sombra-marco: 0 40px 70px -30px rgb(0 0 0 / 0.9);
+  --hoy-a: #16305a;
+  --hoy-b: #244678;
+  --hoy-c: #5b5270;
+  --tarde-a: #5c3d2f;
+  --tarde-b: #5e3752;
+  --tarde-c: #3c3068;
+  --cielo-tinta: #f2f5ff;
+  --cielo-tenue: #c5cdec;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1rem/1.45 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul, fieldset, legend { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icono { display: block; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Marco */
+.telefono {
+  position: relative;
+  width: 100%;
+  max-width: 404px;
+  height: min(100%, 820px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--suelo);
+  border: 9px solid var(--marco);
+  border-radius: 46px;
+  box-shadow: var(--sombra-marco);
+}
+#pantalla { overflow-y: auto; scrollbar-width: none; }
+.cielo, .cuerpo, #tabs {
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.cuerpo { display: grid; gap: 22px; padding-block: 20px 28px; }
+.cuerpo > * { min-width: 0; }
+#tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-block: 8px; background: var(--papel); border-top: 1px solid var(--raya); }
+
+@media (max-width: 480px) {
+  body { background: var(--suelo); padding: 0; }
+  .telefono { max-width: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* Cielo: la cabecera de cada pantalla */
+.cielo { display: grid; gap: 4px; padding-block: 18px 20px; border-radius: 0 0 28px 28px; color: var(--cielo-tinta); background: linear-gradient(180deg, var(--hoy-a), var(--hoy-b) 55%, var(--hoy-c)); }
+.cielo--tarde { background: linear-gradient(180deg, var(--tarde-a), var(--tarde-b) 55%, var(--tarde-c)); }
+.cielo--noche {
+  color: var(--noche-tinta);
+  background:
+    radial-gradient(1.5px 1.5px at 14% 22%, var(--noche-tinta) 50%, transparent 52%),
+    radial-gradient(1px 1px at 31% 58%, var(--noche-tinta) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 52% 16%, var(--noche-tinta) 50%, transparent 52%),
+    radial-gradient(1px 1px at 68% 44%, var(--noche-tinta) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 86% 70%, var(--noche-tinta) 50%, transparent 52%),
+    radial-gradient(1px 1px at 8% 78%, var(--noche-tinta) 50%, transparent 52%),
+    linear-gradient(180deg, var(--noche-a), var(--noche-b) 55%, var(--noche-c));
+}
+.cielo__fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.cielo__titulo { min-width: 0; display: grid; gap: 4px; }
+.sobre { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-tenue); }
+.cielo--noche .sobre { color: var(--noche-tenue); }
+h1 { font: 700 2rem/1.05 var(--titulo); letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font: 600 1.0625rem/1.2 var(--titulo); letter-spacing: -0.01em; }
+.cielo__dato { font-size: 0.9375rem; color: var(--cielo-tenue); }
+.cielo__dato strong { color: var(--cielo-tinta); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ejemplo { justify-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--papel) 72%, transparent); color: var(--tenue); font-size: 0.75rem; font-weight: 600; }
+.enlace { color: var(--acento); font-weight: 700; padding-block: 4px; }
+.enlace:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.arco { display: block; width: 100%; height: auto; margin-top: 2px; }
+.arco__ruta { fill: none; stroke: var(--cielo-tenue); stroke-opacity: 0.5; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 7; }
+.arco__halo { fill: var(--sol); fill-opacity: 0.25; }
+.arco__sol { fill: var(--sol); }
+
+.luna { flex: none; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 13px -7px 0 0 var(--luna); rotate: -18deg; }
+
+.marcador { position: relative; flex: none; display: grid; place-content: center; justify-items: center; width: 104px; height: 104px; }
+.anillo { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.anillo__fondo, .anillo__valor { fill: none; stroke-width: 10; }
+.anillo__fondo { stroke: var(--cielo-tinta); stroke-opacity: 0.14; }
+.anillo__valor { stroke: var(--cielo-tinta); stroke-linecap: round; }
+.sol__num { font: 800 2.25rem/0.95 var(--titulo); font-variant-numeric: tabular-nums; }
+.sol__de { font-size: 0.6875rem; font-weight: 600; color: var(--cielo-tenue); }
+
+/* Piezas comunes */
+.tarjeta { background: var(--papel); border: 1px solid var(--raya); border-radius: 20px; box-shadow: var(--sombra); }
+.bloque { display: grid; gap: 12px; }
+.bloque__cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.contador { font-size: 0.8125rem; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.vacio { padding: 18px; border: 1px dashed color-mix(in srgb, var(--tenue) 55%, transparent); border-radius: 16px; color: var(--tenue); font-size: 0.9375rem; text-align: center; }
+.aviso { padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--drena) 45%, var(--papel)); border-radius: 12px; background: color-mix(in srgb, var(--drena) 12%, var(--papel)); font-size: 0.875rem; font-weight: 600; }
+.forma { flex: none; display: inline-block; width: 10px; height: 10px; }
+.forma--nutre { background: var(--nutre); border-radius: 50%; }
+.forma--sostiene { background: var(--sostiene); border-radius: 2.5px; }
+.forma--drena { background: var(--drena); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+
+.boton { width: 100%; padding: 14px 18px; border-radius: 14px; background: var(--acento); color: var(--sobre-acento); font-weight: 600; box-shadow: 0 10px 18px -12px var(--acento); transition: scale 0.12s; }
+.boton:active { scale: 0.98; }
+.boton--noche { background: var(--tinta); color: var(--suelo); box-shadow: none; }
+.boton--suave { background: var(--papel); color: var(--tinta); border: 1px solid var(--raya); box-shadow: none; }
+.boton--mas { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed color-mix(in srgb, var(--acento) 55%, var(--raya)); background: color-mix(in srgb, var(--acento-suave) 60%, var(--papel)); color: var(--acento); }
+.boton--mas .icono { width: 18px; height: 18px; stroke-width: 2.4; }
+
+/* Hoy */
+.reparto { display: grid; gap: 14px; padding: 16px; }
+.barra { display: flex; gap: 3px; height: 12px; overflow: hidden; border-radius: 999px; background: var(--hueco); }
+.barra__seg { border-radius: 999px; transition: flex-grow 0.3s ease; }
+.barra__seg--nutre { background: var(--nutre); }
+.barra__seg--sostiene { background: var(--sostiene); }
+.barra__seg--drena { background: var(--drena); }
+.leyenda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.leyenda__item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; font-size: 0.75rem; color: var(--tenue); }
+.leyenda b { grid-column: 1 / -1; font: 700 1.0625rem/1.2 var(--titulo); color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+.fichas { overflow: hidden; }
+.ficha { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.ficha + .ficha { border-top: 1px solid var(--raya); }
+.ficha--nutre { --tipo: var(--nutre); }
+.ficha--sostiene { --tipo: var(--sostiene); }
+.ficha--drena { --tipo: var(--drena); }
+.ficha__main { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 60px; padding: 12px 4px 12px 14px; text-align: left; }
+.ficha__main:hover:not(:disabled) { background: color-mix(in srgb, var(--hueco) 55%, transparent); }
+.check { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--tipo); border-radius: 50%; color: transparent; transition: background 0.15s; }
+.check .icono { width: 15px; height: 15px; stroke-width: 3.2; }
+.is-done .check { background: var(--tipo); color: var(--papel); }
+.is-done .ficha__name { color: var(--tenue); }
+.ficha__text { min-width: 0; display: grid; gap: 1px; }
+.ficha__name { font-weight: 600; overflow-wrap: anywhere; }
+.ficha__meta { font-size: 0.8125rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.ficha__remove { display: grid; place-items: center; width: 44px; color: var(--tenue); opacity: 0.5; }
+.ficha__remove:hover:not(:disabled), .ficha__remove:focus-visible { opacity: 1; color: var(--drena); }
+.ficha__remove .icono { width: 16px; height: 16px; }
+.ficha button:disabled { opacity: 0.55; }
+
+.nueva { display: grid; gap: 16px; padding: 16px; }
+.nueva__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nueva__label { font: 600 1.0625rem/1.2 var(--titulo); letter-spacing: -0.01em; }
+.campo { width: 100%; padding: 12px 14px; border: 1px solid var(--raya); border-radius: 12px; background: var(--suelo); font-weight: 500; }
+.campo::placeholder { color: var(--tenue); font-weight: 400; opacity: 1; }
+.campo:focus-visible { outline-offset: 0; border-color: var(--acento); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips legend { margin-bottom: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); }
+.chip__input { position: absolute; opacity: 0; pointer-events: none; }
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--raya); border-radius: 999px; background: var(--papel); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.chip__input:checked + .chip { border-color: var(--tinta); background: var(--tinta); color: var(--suelo); }
+.chip__input:checked + .chip--nutre { border-color: var(--nutre); background: color-mix(in srgb, var(--nutre) 15%, var(--papel)); color: var(--tinta); }
+.chip__input:checked + .chip--sostiene { border-color: var(--sostiene); background: color-mix(in srgb, var(--sostiene) 17%, var(--papel)); color: var(--tinta); }
+.chip__input:checked + .chip--drena { border-color: var(--drena); background: color-mix(in srgb, var(--drena) 14%, var(--papel)); color: var(--tinta); }
+.chip__input:focus-visible + .chip { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Espejo */
+.partes { display: grid; gap: 16px; padding: 16px; }
+.parte { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; }
+.parte__label { font-weight: 600; }
+.parte__num { grid-row: 1; grid-column: 2; font-size: 0.8125rem; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.parte__hint { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--tenue); }
+.medidor { grid-column: 1 / -1; height: 6px; margin-top: 6px; overflow: hidden; border-radius: 999px; background: var(--hueco); }
+.medidor__lleno { display: block; height: 100%; border-radius: 999px; background: var(--acento); }
+
+.preguntas { display: grid; gap: 10px; }
+.pregunta { position: relative; padding: 14px 16px 14px 48px; border-radius: 16px; background: var(--acento-suave); font-weight: 500; line-height: 1.4; }
+.pregunta::before { content: '?'; position: absolute; left: 14px; top: 13px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font: 700 0.875rem/1 var(--titulo); }
+
+.veredicto { display: grid; gap: 10px; padding: 14px 16px; }
+.veredicto + .veredicto { border-top: 1px solid var(--raya); }
+.veredicto__name { display: flex; align-items: center; gap: 8px; font-weight: 600; overflow-wrap: anywhere; }
+.veredicto__opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: var(--hueco); }
+.opcion { min-height: 38px; padding: 8px 4px; border-radius: 9px; font-size: 0.8125rem; font-weight: 600; color: var(--tenue); }
+.opcion[aria-pressed='true'] { background: var(--papel); color: var(--tinta); box-shadow: var(--sombra-chica); }
+
+/* Noche */
+.gracias { padding: 4px 16px; }
+.gracia { display: flex; align-items: center; gap: 12px; }
+.gracia + .gracia { border-top: 1px solid var(--raya); }
+.gracia__n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hueco); color: var(--tenue); font-size: 0.75rem; font-weight: 700; }
+.gracia .campo { padding: 14px 0; border: 0; border-radius: 0; background: none; }
+.gracia .campo:focus-visible { outline: 0; }
+.gracia:focus-within .gracia__n { background: var(--acento); color: var(--sobre-acento); }
+.animos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.animo { display: grid; justify-items: center; gap: 6px; padding: 12px 2px 10px; border: 1px solid var(--raya); border-radius: 16px; background: var(--papel); color: var(--tenue); font-size: 0.75rem; font-weight: 600; box-shadow: var(--sombra); }
+.animo .icono { width: 28px; height: 28px; stroke-width: 1.8; }
+.animo[aria-pressed='true'] { border-color: var(--acento); background: var(--acento-suave); color: var(--tinta); }
+.animo[aria-pressed='true'] .icono { color: var(--acento); }
+.cerrar { display: grid; gap: 10px; }
+.falta { font-size: 0.875rem; color: var(--tenue); text-align: center; }
+.falta--listo { color: var(--nutre); font-weight: 600; }
+
+.cierre { justify-items: center; gap: 8px; padding-block: 18px 34px; text-align: center; }
+.cierre .ejemplo { justify-self: start; }
+.cierre .sobre { margin-top: 10px; }
+.cierre__num { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; color: var(--noche-tenue); }
+.cierre__num strong { display: block; font: 800 5.5rem/0.95 var(--titulo); letter-spacing: -0.03em; color: var(--noche-tinta); font-variant-numeric: tabular-nums; }
+.cierre__animo { color: var(--noche-tenue); }
+.racha { margin-top: 6px; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: var(--noche-tinta); font-size: 0.8125rem; font-weight: 600; }
+.agradecido li { padding: 14px 16px; font-weight: 500; overflow-wrap: anywhere; }
+.agradecido li + li { border-top: 1px solid var(--raya); }
+
+/* Pestañas */
+.tab { display: grid; justify-items: center; gap: 3px; padding: 8px 4px 7px; border-radius: 14px; color: var(--tenue); font-size: 0.75rem; font-weight: 600; }
+.tab .icono { width: 22px; height: 22px; }
+.tab[aria-current='page'] { background: var(--acento-suave); color: var(--acento); }
+
+/* Aviso flotante para deshacer */
+#toast { position: absolute; left: 14px; right: 14px; bottom: 82px; display: grid; pointer-events: none; }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 14px; background: var(--tinta); color: var(--suelo); box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45); font-size: 0.875rem; font-weight: 600; pointer-events: auto; animation: sube 0.18s ease-out; }
+.toast__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast__accion { flex: none; padding: 8px 12px; border-radius: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.toast__accion:hover { background: color-mix(in srgb, var(--suelo) 14%, transparent); }
+@keyframes sube { from { opacity: 0; translate: 0 8px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+<div class="telefono">
+  <main id="pantalla"></main>
+  <div id="toast" aria-live="polite"></div>
+  <nav id="tabs" aria-label="Secciones"></nav>
+</div>
+<script>
+const __logic = (() => {
+// Dominio de Día Vivido. Funciones puras: reciben un día y devuelven otro.
+//
+// Glosario
+//   ficha       una dedicación del día: nombre, minutos y tipo.
+//   tipo        qué te hace la ficha: te nutre, te sostiene o te drena.
+//   resultado   cómo va la ficha: pendiente, hecha, o hecha con veredicto
+//               (valió, tibio, no valió). Un solo campo: no existe veredicto sin hacerla.
+//   reparto     minutos del día sumados por tipo.
+//   puntaje     qué tan vivido fue el día, de 0 a 100: presencia + nutrición + gratitud.
+//   cierre      agradecer y elegir un ánimo. Un día cerrado no se edita.
+
+const KINDS = ['nutre', 'sostiene', 'drena'];
+const VERDICTS = ['valio', 'tibio', 'novalio'];
+const MOODS = ['feliz', 'tranquilo', 'cansado', 'inquieto', 'triste'];
+
+// Cuánto cuenta cada resultado para la presencia. Sus claves son los resultados válidos.
+const WEIGHT = { pendiente: 0, hecha: 1, valio: 1, tibio: 0.5, novalio: 0 };
+
+const sum = (list, amount) => list.reduce((total, item) => total + amount(item), 0);
+const isDone = (activity) => activity.outcome !== 'pendiente';
+const isWritten = (text) => text.trim() !== '';
+const fail = (error) => ({ ok: false, error });
+const edit = (day, change) => (day.closed ? day : change(day));
+
+const emptyDay = () => ({ activities: [], gratitudes: ['', '', ''], mood: null, closed: false });
+
+// Un día guardado puede venir de una versión anterior: se valida antes de usarlo.
+function reviveDay(raw) {
+  if (!raw || !Array.isArray(raw.activities) || !Array.isArray(raw.gratitudes)) return null;
+  const activities = raw.activities.filter(
+    (a) => a && Number.isInteger(a.id) && typeof a.name === 'string' && KINDS.includes(a.kind) && Object.hasOwn(WEIGHT, a.outcome) && Number.isInteger(a.minutes),
+  );
+  const gratitudes = [0, 1, 2].map((i) => (typeof raw.gratitudes[i] === 'string' ? raw.gratitudes[i] : ''));
+  const mood = MOODS.includes(raw.mood) ? raw.mood : null;
+  return { activities, gratitudes, mood, closed: raw.closed === true && mood !== null };
+}
+
+// Frontera: lo que escribe la persona entra por aquí una sola vez.
+function parseActivity(input) {
+  const name = String(input.name || '').trim();
+  const minutes = Number(input.minutes);
+  if (name === '') return fail('Ponle un nombre a la ficha.');
+  if (!Number.isInteger(minutes) || minutes < 5 || minutes > 720) {
+    return fail('La duración va de 5 minutos a 12 horas.');
+  }
+  if (!KINDS.includes(input.kind)) return fail('Elige si te nutre, te sostiene o te drena.');
+  return { ok: true, value: { name, minutes, kind: input.kind } };
+}
+
+const addActivity = (day, value) =>
+  edit(day, () => {
+    const id = Math.max(0, ...day.activities.map((a) => a.id)) + 1;
+    return { ...day, activities: [...day.activities, { id, ...value, outcome: 'pendiente' }] };
+  });
+
+const setOutcome = (day, id, outcome) =>
+  edit(day, () =>
+    Object.hasOwn(WEIGHT, outcome)
+      ? { ...day, activities: day.activities.map((a) => (a.id === id ? { ...a, outcome } : a)) }
+      : day,
+  );
+
+const removeActivity = (day, id) =>
+  edit(day, () => ({ ...day, activities: day.activities.filter((a) => a.id !== id) }));
+
+// Deshacer: la ficha vuelve a su lugar de antes.
+const restoreActivity = (day, activity, index) =>
+  edit(day, () => {
+    if (day.activities.some((a) => a.id === activity.id)) return day;
+    const activities = [...day.activities];
+    activities.splice(Math.min(index, activities.length), 0, activity);
+    return { ...day, activities };
+  });
+
+const setGratitude = (day, index, text) =>
+  edit(day, () => ({ ...day, gratitudes: day.gratitudes.map((old, i) => (i === index ? text : old)) }));
+
+const setMood = (day, mood) => edit(day, () => (MOODS.includes(mood) ? { ...day, mood } : day));
+
+// Lo que todavía falta para poder cerrar el día.
+const missing = (day) => [
+  ...(day.gratitudes.some(isWritten) ? [] : ['un agradecimiento']),
+  ...(day.mood === null ? ['cómo te acuestas'] : []),
+];
+const canClose = (day) => missing(day).length === 0;
+const closeDay = (day) => (canClose(day) ? { ...day, closed: true } : day);
+const reopenDay = (day) => ({ ...day, closed: false });
+
+function minutesByKind(day) {
+  const of = (kind) => sum(day.activities.filter((a) => a.kind === kind), (a) => a.minutes);
+  const [nutre, sostiene, drena] = KINDS.map(of);
+  return { nutre, sostiene, drena, total: nutre + sostiene + drena };
+}
+
+const share = (part, whole) => (whole === 0 ? 0 : part / whole);
+
+function score(day) {
+  const done = day.activities.filter(isDone);
+  const planned = sum(day.activities, (a) => a.minutes);
+  const lived = sum(done, (a) => a.minutes * WEIGHT[a.outcome]);
+  const nourishing = sum(done.filter((a) => a.kind === 'nutre'), (a) => a.minutes);
+  const presencia = Math.round(40 * share(lived, planned));
+  const nutricion = Math.round(30 * Math.min(1, 3 * share(nourishing, sum(done, (a) => a.minutes))));
+  const gratitud = 10 * day.gratitudes.filter(isWritten).length;
+  return { presencia, nutricion, gratitud, total: presencia + nutricion + gratitud };
+}
+
+// Cuánto del día planeado ya está hecho, en minutos y como parte de 0 a 1.
+function progress(day) {
+  const done = sum(day.activities.filter(isDone), (a) => a.minutes);
+  const total = sum(day.activities, (a) => a.minutes);
+  return { done, total, part: Math.round(100 * share(done, total)) / 100 };
+}
+
+function formatMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `${rest} min`;
+  return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, '0')}`;
+}
+
+const longest = (list) => list.reduce((top, a) => (top.minutes >= a.minutes ? top : a));
+const about = (activity, say) => (activity ? say(activity) : null);
+
+// Cada regla mira el día y, si aplica, devuelve su pregunta. Van de la más urgente a la menos.
+const RULES = [
+  (day, m) => (m.total > 840 ? `Planeaste ${formatMinutes(m.total)}. ¿Qué puedes soltar sin que nadie lo note?` : null),
+  (day, m) => (m.nutre === 0 ? 'Hoy no hay nada que te nutra. ¿Qué 20 minutos te regalas?' : null),
+  (day) =>
+    about(
+      day.activities.find((a) => a.outcome === 'novalio'),
+      (a) => `Dijiste que «${a.name}» no valió la pena. ¿Qué pondrías en su lugar?`,
+    ),
+  (day, m) =>
+    about(m.drena * 4 >= m.total && longest(day.activities.filter((a) => a.kind === 'drena')), (a) => {
+      const percent = Math.round((100 * m.drena) / m.total);
+      return `El ${percent}% de tu día se va en cosas que te drenan; «${a.name}» sola se lleva ${formatMinutes(a.minutes)}. ¿Qué le recortas mañana?`;
+    }),
+  (day) =>
+    about(
+      day.activities.find((a) => a.kind === 'nutre' && !isDone(a)),
+      (a) => `Todavía no haces «${a.name}». ¿A qué hora, exactamente?`,
+    ),
+];
+
+function questions(day) {
+  if (day.activities.length === 0) return ['Tu día está en blanco. ¿Qué tres cosas lo harían valer la pena?'];
+  const reparto = minutesByKind(day);
+  const asked = RULES.map((rule) => rule(day, reparto)).filter(Boolean);
+  return asked.length === 0 ? ['Buen equilibrio. ¿Qué repetirías mañana tal cual?'] : asked.slice(0, 3);
+}
+
+// Racha: días cerrados seguidos que terminan hoy (o ayer, si hoy aún no se cierra).
+// `keys` son las fechas AAAA-MM-DD de los días cerrados; `previous` da la fecha anterior.
+function streak(closedKeys, today, previous) {
+  const closed = new Set(closedKeys);
+  let key = closed.has(today) ? today : previous(today);
+  let count = 0;
+  while (closed.has(key)) {
+    count += 1;
+    key = previous(key);
+  }
+  return count;
+}
+
+// Día de ejemplo para que la maqueta abra con algo que mirar.
+const sampleDay = () =>
+  [
+    ['Caminar con café', 30, 'nutre', 'valio'],
+    ['Trabajo profundo', 120, 'sostiene', 'hecha'],
+    ['Reuniones', 90, 'sostiene', 'hecha'],
+    ['Almuerzo sin pantalla', 45, 'nutre', 'hecha'],
+    ['Redes sociales', 75, 'drena', 'novalio'],
+    ['Trámites del banco', 40, 'drena', 'pendiente'],
+    ['Leer antes de dormir', 30, 'nutre', 'pendiente'],
+  ].reduce((day, [name, minutes, kind, outcome]) => {
+    const added = addActivity(day, { name, minutes, kind });
+    return setOutcome(added, added.activities.at(-1).id, outcome);
+  }, emptyDay());
+
+return { KINDS, VERDICTS, MOODS, emptyDay, reviveDay, parseActivity, addActivity, setOutcome, removeActivity, restoreActivity, setGratitude, setMood, missing, canClose, closeDay, reopenDay, minutesByKind, score, progress, formatMinutes, questions, streak, sampleDay };
+})();
+const __state = (() => {
+// Estado de la pantalla y la única función que lo cambia. Sin DOM: la cáscara
+// (app.js) traduce cada toque a una acción y vuelve a pintar.
+const L = __logic;
+
+const TABS = ['hoy', 'espejo', 'noche'];
+
+const DRAFT = { name: '', minutes: '30', kind: 'nutre' };
+
+// `day` viene guardado o es null; sin nada guardado nunca, se abre el día de ejemplo.
+const initialState = ({ day = null, firstTime = true, dateLabel = '', streak = 0 } = {}) => ({
+  day: day || (firstTime ? L.sampleDay() : L.emptyDay()),
+  example: !day && firstTime,
+  tab: 'hoy',
+  draft: DRAFT,
+  adding: false,
+  undo: null,
+  error: null,
+  dateLabel,
+  streak,
+  storageOff: false,
+});
+
+const withDay = (state, day) => ({ ...state, day });
+
+const HANDLERS = {
+  tab: (state, { value }) => (TABS.includes(value) ? { ...state, tab: value } : state),
+  // Los campos del borrador se llaman como sus claves; los agradecimientos, 0, 1 y 2.
+  field: (state, { name, value }) =>
+    Object.hasOwn(state.draft, name)
+      ? { ...state, draft: { ...state.draft, [name]: value } }
+      : withDay(state, L.setGratitude(state.day, Number(name), value)),
+  open: (state) => ({ ...state, adding: true }),
+  cancel: (state) => ({ ...state, adding: false, draft: DRAFT }),
+  add: (state) => {
+    const parsed = L.parseActivity(state.draft);
+    return parsed.ok
+      ? { ...withDay(state, L.addActivity(state.day, parsed.value)), draft: { ...DRAFT, kind: state.draft.kind } }
+      : { ...state, error: parsed.error };
+  },
+  outcome: (state, { id, value }) => withDay(state, L.setOutcome(state.day, Number(id), value)),
+  remove: (state, { id }) => {
+    const index = state.day.activities.findIndex((a) => a.id === Number(id));
+    if (index < 0 || state.day.closed) return state;
+    return { ...withDay(state, L.removeActivity(state.day, Number(id))), undo: { activity: state.day.activities[index], index } };
+  },
+  undo: (state) =>
+    state.undo ? { ...withDay(state, L.restoreActivity(state.day, state.undo.activity, state.undo.index)), undo: null } : state,
+  dismiss: (state) => ({ ...state, undo: null }),
+  mood: (state, { value }) => withDay(state, L.setMood(state.day, value)),
+  close: (state) =>
+    L.canClose(state.day)
+      ? withDay(state, L.closeDay(state.day))
+      : { ...state, error: `Para cerrar falta ${L.missing(state.day).join(' y ')}.` },
+  reopen: (state) => withDay(state, L.reopenDay(state.day)),
+  blank: (state) => ({ ...state, day: L.emptyDay(), example: false, adding: true, draft: DRAFT, undo: null }),
+};
+
+// Escribir no borra el aviso de deshacer; cualquier otro toque sí.
+const KEEPS_UNDO = ['field', 'undo', 'dismiss'];
+
+function update(state, action) {
+  const handler = Object.hasOwn(HANDLERS, action.type) ? HANDLERS[action.type] : null;
+  if (!handler) return state;
+  const base = { ...state, error: null, undo: KEEPS_UNDO.includes(action.type) ? state.undo : null };
+  return handler(base, action);
+}
+
+return { TABS, initialState, update };
+})();
+const __view = (() => {
+// Vista: del estado a HTML, sin tocar el DOM. Todo texto de la persona pasa por esc().
+const L = __logic;
+const { TABS } = __state;
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (text) => String(text).replace(/[&<>"']/g, (char) => ESCAPES[char]);
+
+const KIND_LABEL = { nutre: 'Me nutre', sostiene: 'Me sostiene', drena: 'Me drena' };
+const VERDICT_LABEL = { valio: 'Sí', tibio: 'Más o menos', novalio: 'No' };
+const VERDICT_META = { valio: 'valió la pena', tibio: 'más o menos', novalio: 'no valió' };
+const MOOD_LABEL = { feliz: 'Feliz', tranquilo: 'En calma', cansado: 'Cansado', inquieto: 'Inquieto', triste: 'Triste' };
+const TAB_LABEL = { hoy: 'Hoy', espejo: 'Espejo', noche: 'Noche' };
+const MINUTE_CHOICES = ['15', '30', '45', '60', '90', '120', '180'];
+const THANKS_HINTS = ['Algo pequeño', 'Alguien', 'Algo que hiciste tú'];
+const PARTS = [
+  ['presencia', 'Presencia', 40, 'hiciste lo que elegiste'],
+  ['nutricion', 'Nutrición', 30, 'un tercio de lo hecho te nutre'],
+  ['gratitud', 'Gratitud', 30, 'tres agradecimientos'],
+];
+
+// Trazos de los iconos, en una rejilla de 24.
+const FACE = '<circle cx="12" cy="12" r="9"/>';
+const ICONS = {
+  check: '<path d="M6 12.5l4 4 8-9"/>',
+  quitar: '<path d="M7 7l10 10M17 7L7 17"/>',
+  mas: '<path d="M12 5v14M5 12h14"/>',
+  hoy: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  espejo: '<ellipse cx="12" cy="9.5" rx="5.5" ry="6.5"/><path d="M12 16v5M9 21h6"/>',
+  noche: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  feliz: `${FACE}<path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/>`,
+  tranquilo: `${FACE}<path d="M8 10.5c.5-.6 1.5-.6 2 0M14 10.5c.5-.6 1.5-.6 2 0M9.5 15h5"/>`,
+  cansado: `${FACE}<path d="M8 11h2.5M13.5 11H16M10 15.5h4"/>`,
+  inquieto: `${FACE}<path d="M9 10h.01M15 10h.01M8.5 15.5l1.75-1 1.75 1 1.75-1 1.75 1"/>`,
+  triste: `${FACE}<path d="M9 10h.01M15 10h.01M8.5 16.3c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/>`,
+};
+const icon = (name) => `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+const attr = (name, on) => (on ? ` ${name}` : '');
+const each = (list, render) => list.map(render).join('');
+const forma = (kind) => `<span class="forma forma--${kind}" aria-hidden="true"></span>`;
+const alert = (error) => (error ? `<p class="aviso" role="alert">${esc(error)}</p>` : '');
+const isDone = (activity) => activity.outcome !== 'pendiente';
+
+const example = (state) => {
+  if (state.example) {
+    return `<p class="ejemplo">Día de ejemplo, no se guarda <button id="b-blank" class="enlace" data-action="blank">Empezar mi día</button></p>`;
+  }
+  return state.storageOff ? `<p class="ejemplo">Este navegador no deja guardar: tu día se pierde al cerrar.</p>` : '';
+};
+
+// Cabecera de cada pantalla: un cielo que cambia con la hora (mañana, tarde, noche).
+const sky = (state, tone, eyebrow, title, aside, below) =>
+  `<header class="cielo cielo--${tone}">${example(state)}
+    <div class="cielo__fila"><div class="cielo__titulo"><p class="sobre">${eyebrow}</p><h1>${title}</h1></div>${aside}</div>${below}
+  </header>`;
+
+// ---- Hoy
+
+// El sol recorre el arco M14 62 Q150 -34 286 62 según la parte del día ya hecha.
+const round1 = (value) => Math.round(value * 10) / 10;
+const sunAt = (part) => ({
+  x: round1(14 + 272 * part),
+  y: round1(62 * (1 - part) ** 2 - 68 * (1 - part) * part + 62 * part ** 2),
+});
+
+function dayArc(day) {
+  const { done, total, part } = L.progress(day);
+  const sun = sunAt(part);
+  const said =
+    total === 0
+      ? 'Tu día está por escribirse'
+      : `<strong>${L.formatMinutes(done)}</strong> hechas de ${L.formatMinutes(total)}`;
+  return `<p class="cielo__dato">${said}</p>
+    <svg class="arco" viewBox="0 0 300 76" role="img" aria-label="Llevas hecho el ${Math.round(part * 100)}% de tu día">
+      <path class="arco__ruta" d="M14 62Q150 -34 286 62"/>
+      <circle class="arco__halo" cx="${sun.x}" cy="${sun.y}" r="19"/><circle class="arco__sol" cx="${sun.x}" cy="${sun.y}" r="11"/>
+    </svg>`;
+}
+
+function reparto(day) {
+  const minutes = L.minutesByKind(day);
+  return `<section class="reparto tarjeta" aria-label="Reparto del día">
+    <div class="barra" aria-hidden="true">${each(
+      L.KINDS,
+      (kind) => `<span class="barra__seg barra__seg--${kind}" style="flex-grow:${minutes[kind]}"></span>`,
+    )}</div>
+    <ul class="leyenda">${each(
+      L.KINDS,
+      (kind) => `<li class="leyenda__item">${forma(kind)}${KIND_LABEL[kind]} <b>${L.formatMinutes(minutes[kind])}</b></li>`,
+    )}</ul>
+  </section>`;
+}
+
+function ficha(activity, closed) {
+  const done = isDone(activity);
+  const name = esc(activity.name);
+  const verdict = Object.hasOwn(VERDICT_META, activity.outcome) ? ` · ${VERDICT_META[activity.outcome]}` : '';
+  return `<li class="ficha ficha--${activity.kind}${attr('is-done', done)}">
+    <button id="f-${activity.id}" class="ficha__main" data-action="outcome" data-id="${activity.id}" data-value="${done ? 'pendiente' : 'hecha'}" aria-pressed="${done}"${attr('disabled', closed)}>
+      <span class="check">${icon('check')}</span>
+      <span class="ficha__text"><span class="ficha__name">${name}</span><span class="ficha__meta">${KIND_LABEL[activity.kind]} · ${L.formatMinutes(activity.minutes)}${verdict}</span></span>
+    </button>
+    <button id="x-${activity.id}" class="ficha__remove" data-action="remove" data-id="${activity.id}" aria-label="Quitar ${name}"${attr('disabled', closed)}>${icon('quitar')}</button>
+  </li>`;
+}
+
+const chips = (legend, field, choices, chosen, label) =>
+  `<fieldset class="chips"><legend>${legend}</legend>${each(
+    choices,
+    (choice) =>
+      `<input class="chip__input" type="radio" name="${field}" id="f-${field}-${choice}" data-field="${field}" value="${choice}"${attr('checked', choice === chosen)}><label class="chip chip--${choice}" for="f-${field}-${choice}">${label(choice)}</label>`,
+  )}</fieldset>`;
+
+const form = (state) =>
+  `<form class="nueva tarjeta" novalidate>
+    <div class="nueva__cabeza"><label class="nueva__label" for="f-name">Nueva ficha</label>${
+      state.day.activities.length > 0 ? `<button id="b-cancel" class="enlace" type="button" data-action="cancel">Listo</button>` : ''
+    }</div>
+    <input id="f-name" class="campo" data-field="name" value="${esc(state.draft.name)}" placeholder="¿A qué le darás tiempo?" autocomplete="off" maxlength="40" enterkeyhint="done">
+    ${chips('¿Cuánto?', 'minutes', MINUTE_CHOICES, state.draft.minutes, (choice) => L.formatMinutes(Number(choice)))}
+    ${chips('¿Qué te hace?', 'kind', L.KINDS, state.draft.kind, (kind) => forma(kind) + KIND_LABEL[kind])}
+    ${alert(state.error)}
+    <button id="b-add" class="boton" type="submit">Poner en mi día</button>
+  </form>`;
+
+const addButton = () =>
+  `<button id="b-open" class="boton boton--mas" data-action="open">${icon('mas')}Nueva ficha</button>`;
+
+const fichas = (day) => {
+  if (day.activities.length === 0) return `<p class="vacio">Pon tu primera ficha: ¿qué merece tu tiempo hoy?</p>`;
+  const done = day.activities.filter(isDone).length;
+  return `<section class="bloque"><div class="bloque__cabeza"><h2>Tus fichas</h2><span class="contador">${done} de ${day.activities.length} hechas</span></div>
+    <ul class="fichas tarjeta">${each(day.activities, (activity) => ficha(activity, day.closed))}</ul></section>`;
+};
+
+function hoyAdd(state) {
+  if (state.day.closed) return `<p class="vacio">Día cerrado. Reábrelo en Noche para cambiar algo.</p>`;
+  return state.adding || state.day.activities.length === 0 ? form(state) : addButton();
+}
+
+const hoy = (state) =>
+  `${sky(state, 'hoy', esc(state.dateLabel || 'Tu día en fichas'), 'Hoy', '', dayArc(state.day))}
+  <div class="cuerpo">
+    ${state.day.activities.length > 0 ? reparto(state.day) : ''}
+    ${fichas(state.day)}
+    ${hoyAdd(state)}
+  </div>`;
+
+// ---- Espejo
+
+const ring = (total) =>
+  `<div class="marcador" role="img" aria-label="Puntaje ${total} de 100">
+    <svg class="anillo" viewBox="0 0 120 120" aria-hidden="true"><circle class="anillo__fondo" cx="60" cy="60" r="52"/><circle class="anillo__valor" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${total} 100"/></svg>
+    <span class="sol__num" aria-hidden="true">${total}</span><span class="sol__de" aria-hidden="true">de 100</span>
+  </div>`;
+
+const part = (points, [key, label, max, hint]) =>
+  `<li class="parte"><span class="parte__label">${label}</span><span class="parte__hint">${hint}</span>
+    <span class="medidor medidor--${key}"><span class="medidor__lleno" style="width:${(100 * points[key]) / max}%"></span></span>
+    <span class="parte__num">${points[key]} de ${max}</span></li>`;
+
+const verdict = (activity) =>
+  `<li class="veredicto"><span class="veredicto__name">${forma(activity.kind)}${esc(activity.name)}</span>
+    <span class="veredicto__opciones" role="group" aria-label="¿Valió la pena ${esc(activity.name)}?">${each(
+      L.VERDICTS,
+      (value) =>
+        `<button id="v-${activity.id}-${value}" class="opcion" data-action="outcome" data-id="${activity.id}" data-value="${value}" aria-pressed="${activity.outcome === value}"${attr('disabled', activity.closed)}>${VERDICT_LABEL[value]}</button>`,
+    )}</span></li>`;
+
+function espejo(state) {
+  const points = L.score(state.day);
+  const done = state.day.activities.filter(isDone).map((a) => ({ ...a, closed: state.day.closed }));
+  return `${sky(state, 'tarde', 'Espejo', '¿Cómo va tu día?', ring(points.total), '')}
+  <div class="cuerpo">
+    <ul class="partes tarjeta">${each(PARTS, (row) => part(points, row))}</ul>
+    <section class="bloque"><h2>Preguntas para ti</h2>
+      <ul class="preguntas">${each(L.questions(state.day), (text) => `<li class="pregunta">${esc(text)}</li>`)}</ul>
+    </section>
+    <section class="bloque"><h2>¿Valió la pena?</h2>
+      ${done.length === 0 ? `<p class="vacio">Marca una ficha como hecha en Hoy y vuelve aquí.</p>` : `<ul class="veredictos tarjeta">${each(done, verdict)}</ul>`}
+    </section>
+  </div>`;
+}
+
+// ---- Noche
+
+const MOON = '<span class="luna" aria-hidden="true"></span>';
+
+function thanks(text, index) {
+  const number = index + 1;
+  return `<div class="gracia"><span class="gracia__n" aria-hidden="true">${number}</span>
+    <label class="oculto" for="g-${index}">Agradecimiento ${number}</label>
+    <input id="g-${index}" class="campo" data-field="${index}" value="${esc(text)}" placeholder="${THANKS_HINTS[index]}" autocomplete="off" maxlength="80"></div>`;
+}
+
+// Línea bajo el botón de cierre: dice qué falta, o que ya se puede cerrar.
+// Si la persona ya intentó cerrar, la misma línea se marca como aviso.
+const closeHint = (day, warn = false) => {
+  const left = L.missing(day);
+  return left.length === 0
+    ? `<p id="falta" class="falta falta--listo">Todo listo para cerrar.</p>`
+    : `<p id="falta" class="falta${warn ? ' aviso' : ''}"${warn ? ' role="alert"' : ''}>Para cerrar falta ${left.join(' y ')}.</p>`;
+};
+
+const nocheAbierta = (state) =>
+  `${sky(state, 'noche', 'Noche', 'Cierra tu día', MOON, '')}
+  <div class="cuerpo">
+    <section class="bloque"><h2>Hoy agradezco</h2><div class="gracias tarjeta">${each(state.day.gratitudes, thanks)}</div></section>
+    <section class="bloque"><h2>¿Cómo te acuestas?</h2>
+      <div class="animos" role="group" aria-label="Ánimo al acostarte">${each(
+        L.MOODS,
+        (mood) =>
+          `<button id="m-${mood}" class="animo" data-action="mood" data-value="${mood}" aria-pressed="${state.day.mood === mood}">${icon(mood)}${MOOD_LABEL[mood]}</button>`,
+      )}</div>
+    </section>
+    <div class="cerrar">
+      <button id="b-close" class="boton boton--noche" data-action="close">Cerrar el día</button>
+      ${closeHint(state.day, state.error !== null)}
+    </div>
+  </div>`;
+
+const streakLine = (count) =>
+  count >= 2 ? `<p class="racha">${count} días cerrados seguidos</p>` : count === 1 ? `<p class="racha">Primer día de tu racha</p>` : '';
+
+const nocheCerrada = (state) =>
+  `<header class="cielo cielo--noche cierre">${example(state)}
+    ${MOON}
+    <p class="sobre">Día cerrado</p>
+    <h1 class="cierre__num"><strong>${L.score(state.day).total}</strong> de 100</h1>
+    <p class="cierre__animo">Te acuestas ${MOOD_LABEL[state.day.mood].toLowerCase()}. Mañana se juega de nuevo.</p>
+    ${state.example ? '' : streakLine(state.streak)}
+  </header>
+  <div class="cuerpo">
+    <section class="bloque"><h2>Hoy agradeciste</h2>
+      <ul class="agradecido tarjeta">${each(
+        state.day.gratitudes.filter((text) => text.trim() !== ''),
+        (text) => `<li>${esc(text)}</li>`,
+      )}</ul>
+    </section>
+    <button id="b-reopen" class="boton boton--suave" data-action="reopen">Reabrir el día</button>
+  </div>`;
+
+const noche = (state) => (state.day.closed ? nocheCerrada(state) : nocheAbierta(state));
+
+// ---- App
+
+const SCREENS = { hoy, espejo, noche };
+
+const viewScreen = (state) => SCREENS[state.tab](state);
+
+const viewTabs = (state) =>
+  each(
+    TABS,
+    (tab) =>
+      `<button id="t-${tab}" class="tab" data-action="tab" data-value="${tab}"${attr('aria-current="page"', state.tab === tab)}>${icon(tab)}${TAB_LABEL[tab]}</button>`,
+  );
+
+const viewToast = (state) =>
+  state.undo
+    ? `<div class="toast"><span class="toast__texto">Quitaste «${esc(state.undo.activity.name)}»</span><button id="b-undo" class="toast__accion" data-action="undo">Deshacer</button></div>`
+    : '';
+
+return { esc, viewScreen, viewTabs, viewToast, closeHint };
+})();
+const __app = (() => {
+// Cáscara del navegador: traduce toques a acciones, pinta y guarda. Las decisiones viven en state.js.
+const L = __logic;
+const { initialState, update } = __state;
+const { viewScreen, viewTabs, viewToast, closeHint } = __view;
+
+// Guardado local, un día por fecha. Si el navegador no deja guardar, la app sigue igual.
+const KEY = 'dia-vivido:v1';
+const store = {
+  read() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY));
+      return data && typeof data.days === 'object' && data.days !== null ? data : null;
+    } catch {
+      return null;
+    }
+  },
+  write(data) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+const pad = (n) => String(n).padStart(2, '0');
+const keyOf = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const previousKey = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return keyOf(new Date(y, m - 1, d - 1));
+};
+const today = keyOf(new Date());
+const dateLabel = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+
+const saved = store.read() || { days: {} };
+const streakOf = (days) => L.streak(Object.keys(days).filter((k) => days[k] && days[k].closed), today, previousKey);
+
+const screen = document.getElementById('pantalla');
+const tabs = document.getElementById('tabs');
+const toast = document.getElementById('toast');
+let state = initialState({
+  day: L.reviveDay(saved.days[today]),
+  firstTime: Object.keys(saved.days).length === 0,
+  dateLabel,
+  streak: streakOf(saved.days),
+});
+let undoTimer = null;
+
+function save() {
+  if (state.example) return;
+  saved.days[today] = state.day;
+  const ok = store.write(saved);
+  state = { ...state, streak: streakOf(saved.days), storageOff: !ok };
+}
+
+function paint() {
+  const focused = document.activeElement.id;
+  screen.innerHTML = viewScreen(state);
+  tabs.innerHTML = viewTabs(state);
+  toast.innerHTML = viewToast(state);
+  const again = document.getElementById(focused);
+  if (again) again.focus();
+}
+
+function act(action) {
+  const before = state;
+  state = update(state, action);
+  save();
+  paint();
+  // Después de agregar o abrir el formulario, el cursor queda listo para la siguiente ficha.
+  const added = action.type === 'add' && before.day !== state.day;
+  if (action.type === 'open' || action.type === 'blank' || added) document.getElementById('f-name')?.focus();
+  if (action.type === 'undo') document.getElementById(`f-${before.undo?.activity.id}`)?.focus();
+  clearTimeout(undoTimer);
+  if (state.undo) undoTimer = setTimeout(() => act({ type: 'dismiss' }), 6000);
+}
+
+function press(button) {
+  if (button.dataset.action === 'tab') screen.scrollTop = 0;
+  act({ type: button.dataset.action, id: button.dataset.id, value: button.dataset.value });
+}
+
+function onClick(event) {
+  const button = event.target.closest('[data-action]');
+  if (button) press(button);
+}
+
+// Escribir no repinta: así no se pierde el cursor ni los acentos a medio teclear.
+// Solo se actualiza la línea que dice qué falta para cerrar el día.
+function onInput(event) {
+  const name = event.target.dataset.field;
+  if (name === undefined) return;
+  state = update(state, { type: 'field', name, value: event.target.value });
+  if (!Object.hasOwn(state.draft, name)) {
+    save();
+    document.getElementById('falta')?.replaceWith(Object.assign(document.createElement('template'), { innerHTML: closeHint(state.day) }).content);
+  }
+}
+
+function onSubmit(event) {
+  event.preventDefault();
+  act({ type: 'add' });
+}
+
+document.addEventListener('click', onClick);
+document.addEventListener('input', onInput);
+document.addEventListener('submit', onSubmit);
+paint();
+
+return {  };
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body></html>
